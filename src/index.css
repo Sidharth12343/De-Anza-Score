@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased font-body text-brown bg-cream;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+/* Subtle paper grain — no blur */
+.app-grain::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Rough tear edge for ticket stubs */
+.tear-edge {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 12px),
+    98% calc(100% - 10px),
+    96% 100%,
+    94% calc(100% - 8px),
+    92% 100%,
+    90% calc(100% - 10px),
+    88% 100%,
+    86% calc(100% - 6px),
+    84% 100%,
+    82% calc(100% - 12px),
+    80% 100%,
+    78% calc(100% - 8px),
+    76% 100%,
+    74% calc(100% - 10px),
+    72% 100%,
+    70% calc(100% - 6px),
+    68% 100%,
+    66% calc(100% - 12px),
+    64% 100%,
+    62% calc(100% - 8px),
+    60% 100%,
+    58% calc(100% - 10px),
+    56% 100%,
+    54% calc(100% - 6px),
+    52% 100%,
+    50% calc(100% - 12px),
+    48% 100%,
+    46% calc(100% - 8px),
+    44% 100%,
+    42% calc(100% - 10px),
+    40% 100%,
+    38% calc(100% - 6px),
+    36% 100%,
+    34% calc(100% - 12px),
+    32% 100%,
+    30% calc(100% - 8px),
+    28% 100%,
+    26% calc(100% - 10px),
+    24% 100%,
+    22% calc(100% - 6px),
+    20% 100%,
+    18% calc(100% - 12px),
+    16% 100%,
+    14% calc(100% - 8px),
+    12% 100%,
+    10% calc(100% - 10px),
+    8% 100%,
+    6% calc(100% - 6px),
+    4% 100%,
+    2% calc(100% - 12px),
+    0 100%
+  );
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-inner {
+  animation: marquee-scroll 18s linear infinite;
+}
